@@ -385,7 +385,7 @@ nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove(
 
 /* rotating DNA helix */
 const cv=document.getElementById('helix'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,run=true;
-function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);if(RM)requestAnimationFrame(draw)}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 function draw(time){
  cx.clearRect(0,0,W,H);const a=time*0.0006,n=46,narrow=W<820,x0=narrow?W*.5:W*.62,amp=Math.min(narrow?110:170,W*.22),top=-40,len=H+80;
