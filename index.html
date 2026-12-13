@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GMDV · ESALQ/USP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro, científico, acolhedor — um laboratório de plantas que mostra o que descobriu.
+   IDEA: a página se comporta como uma prancha de botânica: folhas, flor dourada e a dupla hélice da logo.
+   PICTURE: a logo grande sobre um campo verde, com folhas e um tomate desenhados em SVG atrás.
+   COLOUR and TYPE: verde-folha dominante, dourado da flor como apoio, vermelho-tomate como acento; Archivo + Literata.
+   LAYOUT: cabeçalho fixo, herói em faixa verde, seções em faixas largas, rodapé completo. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1510);--soft:light-dark(#f2f7ee,#142019);--ink:light-dark(#122014,#e7efe6);--mute:light-dark(#4a5a4c,#a7b7a8);--green:#2f8a1f;--deep:light-dark(#145214,#0f2e14);--gold:#f2b705;--tomato:#d7301f;--line:light-dark(#d9e6d3,#26372a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3,.nav,.btn,.tag{font-family:Archivo,system-ui,sans-serif}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 14px;text-wrap:balance;font-weight:900}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 34px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 20px Archivo,sans-serif;letter-spacing:.02em}
+.brand img{width:40px;height:40px;border-radius:50%;background:#fff}
+.brand small{display:block;font:500 12px Archivo,sans-serif;color:var(--mute);letter-spacing:0}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);outline:none}
+@media(max-width:760px){.nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav a{flex:none}}
+</style>
+<header>
+  <div class="bar">
+    <a class="brand" href="#inicio"><img src="logo.webp" alt=""><span>GMDV<small>ESALQ · USP</small></span></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#sobre">Sobre</a><a href="#pesquisa">Pesquisa</a><a href="#destaques">Destaques</a><a href="#equipe">Equipe</a><a href="#historia">História</a><a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--deep);color:#f3f8f0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,5.2vw,58px);line-height:1.04;margin:0 0 18px;font-weight:900;text-wrap:balance}
+.hero p{font-size:18px;max-width:52ch;color:#d4e3d0;margin:0 0 28px}
+.kick{font:700 15px Archivo,sans-serif;color:var(--gold);margin:0 0 12px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15.5px}
+.btn.p{background:var(--gold);color:#1d1600}.btn.s{border:1.5px solid #9fc497;color:#f3f8f0}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.seal{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.seal .disc{position:absolute;inset:4%;border-radius:50%;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset 0 -10px 30px rgba(47,138,31,.12)}
+.seal img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain;animation:rise 1.2s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.deco{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-family:Archivo,sans-serif}
+.facts b{display:block;font-size:28px;color:var(--gold);line-height:1.1}
+.facts span{font-size:14px;color:#c3d6be}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.seal{max-width:340px;order:-1}}
+</style>
+<section class="hero band" id="inicio">
+  <svg class="deco" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fa52a" stop-opacity=".35"/><stop offset="1" stop-color="#0b3a10" stop-opacity=".05"/></linearGradient>
+      <path id="leaf" d="M0 0 C60 -70 190 -70 260 0 C190 70 60 70 0 0Z"/>
+    </defs>
+    <use href="#leaf" fill="url(#lf)" transform="translate(-40 520) rotate(-28) scale(1.6)"/>
+    <use href="#leaf" fill="url(#lf)" transform="translate(40 120) rotate(-160) scale(1.1)"/>
+    <use href="#leaf" fill="url(#lf)" transform="translate(1180 80) rotate(150) scale(1.5)"/>
+    <use href="#leaf" fill="url(#lf)" transform="translate(980 640) rotate(-50) scale(1.3)"/>
+    <circle cx="620" cy="560" r="34" fill="#d7301f" opacity=".22"/><circle cx="610" cy="552" r="10" fill="#fff" opacity=".12"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="kick">Departamento de Ciências Biológicas · ESALQ/USP · Piracicaba</p>
+      <h1>Genética Molecular do Desenvolvimento Vegetal</h1>
+      <p>Investigamos como pequenos RNAs, como os microRNAs, conversam com hormônios vegetais para decidir quando uma planta floresce, como o ovário vira fruto e por que uma semente se forma.</p>
+      <div class="btns"><a class="btn p" href="#pesquisa">Nossa pesquisa</a><a class="btn s" href="#contato">Fale com o lab</a></div>
+      <div class="facts">
+        <div><b>2011</b><span>início das atividades</span></div>
+        <div><b>Tomateiro</b><span>principal modelo de estudo</span></div>
+        <div><b>miR156 · miR159 · miR319</b><span>microRNAs em foco</span></div>
+      </div>
+    </div>
+    <div class="seal"><div class="disc"></div><img src="logo.webp" alt="Logo do GMDV: flor dourada com dupla hélice de DNA entre duas folhas verdes"></div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about p{margin:0 0 14px;max-width:62ch}
+.quote{background:var(--soft);border-radius:18px;padding:28px;border:1px solid var(--line)}
+.quote ul{margin:0;padding:0;list-style:none;display:grid;gap:16px}
+.quote li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.dot{width:22px;height:22px;border-radius:50%;margin-top:3px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sobre">
+  <div class="wrap about">
+    <div>
+      <h2>Do gene à forma da planta</h2>
+      <p>O GMDV estuda os mecanismos moleculares que controlam o desenvolvimento das plantas. Nosso foco são os pequenos RNAs regulatórios, em especial os microRNAs, e a forma como eles interagem com fitormônios como a giberelina e as estrigolactonas.</p>
+      <p>Usamos o tomateiro (<i>Solanum lycopersicum</i>) como modelo principal, com trabalhos também em cana-de-açúcar. O objetivo é entender processos que pesam diretamente na produtividade: florescimento, frutificação, formação de sementes e arquitetura da planta.</p>
+      <p>O laboratório é coordenado pelo Prof. Fabio Tebaldi Silveira Nogueira e conta com apoio da FAPESP.</p>
+    </div>
+    <div class="quote">
+      <ul>
+        <li><span class="dot" style="background:var(--green)"></span><span><b>Biologia molecular</b> — transcriptomas, expressão gênica e plantas com níveis alterados de microRNAs.</span></li>
+        <li><span class="dot" style="background:var(--gold)"></span><span><b>Fisiologia hormonal</b> — giberelina e estrigolactonas na fase reprodutiva.</span></li>
+        <li><span class="dot" style="background:var(--tomato)"></span><span><b>Aplicação agronômica</b> — caminhos para aumentar a produtividade de culturas importantes.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+#pesquisa{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card svg{width:54px;height:54px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+</style>
+<section class="band" id="pesquisa">
+  <div class="wrap">
+    <h2>Linhas de pesquisa</h2>
+    <p class="lead">Cada linha parte da mesma pergunta: como uma pequena molécula de RNA muda o destino de um órgão inteiro da planta?</p>
+    <div class="grid" id="lines"></div>
+  </div>
+</section>
+
+<style>
+.news{display:grid;gap:0;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.item:hover h3,.item:focus-visible h3{color:var(--green);text-decoration:underline}
+.item:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.when{font:700 15px Archivo,sans-serif;color:var(--green);white-space:nowrap}
+.item p{margin:0;color:var(--mute);font-size:15px}
+.tag{font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.filters button{font:500 14.5px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.filters button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){.item{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band" id="destaques">
+  <div class="wrap">
+    <h2>Destaques e notícias</h2>
+    <p class="lead">Resultados do grupo que chegaram à imprensa. Os links abrem a matéria original.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por tema"></div>
+    <div class="news" id="news"></div>
+  </div>
+</section>
+
+<style>
+#equipe{background:var(--deep);color:#eef6ec}
+#equipe .lead{color:#c3d6be}
+.pi{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px;max-width:780px;margin-bottom:34px}
+.av{width:120px;height:120px;border-radius:50%;background:var(--gold);color:#1d1600;display:grid;place-items:center;font:900 38px Archivo,sans-serif}
+.pi p{margin:4px 0 0;color:#c3d6be}
+.people{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.people li{font:500 15px Archivo,sans-serif;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.people li b{color:var(--gold);font-weight:700}
+.note{font-size:13.5px;color:#a9c1a4;margin-top:16px}
+@media(max-width:560px){.pi{grid-template-columns:1fr;text-align:left}.av{width:84px;height:84px;font-size:28px}}
+</style>
+<section class="band" id="equipe">
+  <div class="wrap">
+    <h2>Equipe</h2>
+    <p class="lead">Pesquisadores, pós-doutorandos e estudantes de pós-graduação e iniciação científica.</p>
+    <div class="pi">
+      <div class="av" aria-hidden="true">FN</div>
+      <div>
+        <h3>Prof. Dr. Fabio Tebaldi Silveira Nogueira</h3>
+        <p>Coordenador · Departamento de Ciências Biológicas, ESALQ/USP</p>
+        <p>Engenheiro agrônomo; coordena os projetos sobre microRNAs no desenvolvimento de flores e frutos do tomateiro.</p>
+      </div>
+    </div>
+    <h3>Integrantes</h3>
+    <ul class="people" id="people"></ul>
+    <p class="note">Nomes da foto histórica do grupo e das matérias publicadas — atualize com a equipe atual e as funções de cada um.</p>
+  </div>
+</section>
+
+<style>
+.tl{position:relative;display:grid;gap:26px;padding-left:34px;max-width:780px}
+.tl::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--gold),var(--green))}
+.step{position:relative}
+.step::before{content:"";position:absolute;left:-32px;top:5px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:4px solid var(--green)}
+.step b{font:900 22px Archivo,sans-serif;color:var(--green)}
+.step p{margin:2px 0 0}
+</style>
+<section class="band" id="historia">
+  <div class="wrap">
+    <h2>Nossa história</h2>
+    <p class="lead">De Botucatu a Piracicaba: um grupo que cresceu junto com suas plantas.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<style>
+#contato{background:var(--soft)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.info{display:grid;gap:18px}
+.info div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.info span{display:block;font:700 13.5px Archivo,sans-serif;color:var(--green);margin-bottom:2px}
+.info a{text-decoration:none;font-weight:600}
+.copy{font:500 13.5px Archivo,sans-serif;margin-left:10px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+form{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
+label{font:600 14.5px Archivo,sans-serif;display:grid;gap:6px}
+input,textarea{font:16px Literata,serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:3px solid var(--gold);border-color:var(--green)}
+form .btn{border:0;cursor:pointer;justify-self:start;background:var(--green);color:#fff}
+#msg{margin:0;font-size:15px;color:var(--green);min-height:1.5em}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contato">
+  <div class="wrap">
+    <h2>Contato</h2>
+    <p class="lead">Interessado em pós-graduação, iniciação científica ou colaborações? Escreva para o laboratório.</p>
+    <div class="contact">
+      <div class="info">
+        <div><span>E-mail</span><a href="mailto:ftsnogue@usp.br">ftsnogue@usp.br</a><button class="copy" type="button" data-copy="ftsnogue@usp.br">Copiar</button></div>
+        <div><span>Telefone</span><a href="tel:+551934294052">(+55 19) 3429-4052</a></div>
+        <div><span>Endereço</span>Departamento de Ciências Biológicas — ESALQ/USP<br>Av. Pádua Dias, 11 · Vila Independência<br>13418-260 · Piracicaba, SP · Brasil</div>
+      </div>
+      <form id="f" novalidate>
+        <label>Nome<input id="fn" name="nome" autocomplete="name" required></label>
+        <label>E-mail<input id="fe" name="email" type="email" autocomplete="email" required></label>
+        <label>Mensagem<textarea id="fm" name="mensagem" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Preparar e-mail</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:#0b2410;color:#c9dcc4;padding:40px max(5vw,16px) 28px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer img{width:64px;height:64px;border-radius:50%;background:#fff}
+footer .fl{display:flex;gap:14px;align-items:center}
+footer b{font:900 20px Archivo,sans-serif;color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:Archivo,sans-serif}
+footer nav a{text-decoration:none;padding:8px 0}
+footer small{display:block;width:100%;color:#8fa98a;font-size:13px;border-top:1px solid #1f3d23;padding-top:16px}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fl"><img src="logo.webp" alt=""><div><b>GMDV</b><br>Genética Molecular do Desenvolvimento Vegetal · ESALQ/USP</div></div>
+    <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#pesquisa">Pesquisa</a><a href="#destaques">Destaques</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a><a href="https://www.esalq.usp.br">ESALQ</a></nav>
+    <small>© <span id="yr"></span> Laboratório de Genética Molecular do Desenvolvimento Vegetal — Universidade de São Paulo.</small>
+  </div>
+</footer>
+
+<script src="conteudo.js"></script>
+<script>
+{
+const {lines,news,people,tl}=window;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic={
+ flor:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#f2b70522"/><path d="M27 14c5 6 5 14 0 20-5-6-5-14 0-20z" fill="#f2b705"/><path d="M27 34v12" stroke="#2f8a1f" stroke-width="3"/><path d="M27 42c-6-1-9-5-9-9 5 0 8 3 9 9z" fill="#2f8a1f"/></svg>',
+ fruto:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#d7301f1f"/><circle cx="27" cy="30" r="13" fill="#d7301f"/><circle cx="22" cy="26" r="3.5" fill="#fff" opacity=".35"/><path d="M27 17l-6-3 6 1 6-1z" fill="#2f8a1f"/></svg>',
+ semente:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#2f8a1f1f"/><ellipse cx="27" cy="29" rx="9" ry="13" fill="#c9a24a"/><path d="M27 18v22" stroke="#7a5a12" stroke-width="2"/></svg>',
+ cana:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#2f8a1f1f"/><path d="M27 46V10M19 46V18M35 46V20" stroke="#2f8a1f" stroke-width="4" stroke-linecap="round"/><path d="M19 30l7-6M35 28l-8-6" stroke="#2f8a1f" stroke-width="2.5"/></svg>',
+ rna:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#f2b70522"/><path d="M18 10c18 8 0 26 18 34M36 10c-18 8 0 26-18 34" stroke="#5c6b5e" stroke-width="3" fill="none"/><path d="M21 19h12M21 35h12" stroke="#5c6b5e" stroke-width="2"/></svg>',
+ horm:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#d7301f1a"/><path d="M27 12l12 7v14l-12 7-12-7V19z" fill="none" stroke="#2f8a1f" stroke-width="3"/><circle cx="27" cy="26" r="4" fill="#f2b705"/></svg>'
+};
+
+document.getElementById('lines').innerHTML=lines.map(([i,t,d])=>`<article class="card">${ic[i]}<h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+
+
+const tags=['Todos',...new Set(news.map(n=>n[1]))];
+const F=document.getElementById('filters'),N=document.getElementById('news');
+let cur='Todos';
+function draw(){
+ F.innerHTML=tags.map(t=>`<button type="button" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+ N.innerHTML=news.filter(n=>cur==='Todos'||n[1]===cur).map(([w,t,h,d,u,s])=>{
+  const inner=`<span class="when">${esc(w||'—')}</span><div><h3>${esc(h)}</h3>${d?`<p>${esc(d)}</p>`:''}</div><span class="tag">${esc(s||t)}</span>`;
+  return u?`<a class="item" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="item">${inner}</div>`;
+ }).join('');
+}
+F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;draw()});
+draw();
+
+
+document.getElementById('people').innerHTML=people.map(([n,r])=>`<li>${esc(n)}${r?` · <b>${esc(r)}</b>`:''}</li>`).join('');
+
+
+document.getElementById('tl').innerHTML=tl.map(([y,t])=>`<div class="step"><b>${esc(y)}</b><p>${esc(t)}</p></div>`).join('');
+
+document.querySelector('[data-copy]').addEventListener('click',async e=>{
+ const b=e.currentTarget;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copiado!'}catch(_){b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar',2000)
+});
+const f=document.getElementById('f'),msg=document.getElementById('msg');
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=document.getElementById('fn').value.trim(),em=document.getElementById('fe').value.trim(),m=document.getElementById('fm').value.trim();
+ if(!n||!em||!m){msg.textContent='Preencha nome, e-mail e mensagem.';return}
+ const url='mailto:ftsnogue@usp.br?subject='+encodeURIComponent('Contato pelo site GMDV — '+n)+'&body='+encodeURIComponent(m+'\n\n'+n+' <'+em+'>');
+ msg.textContent='Abrindo seu programa de e-mail… se não abrir, escreva direto para ftsnogue@usp.br.';
+ location.href=url;
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
