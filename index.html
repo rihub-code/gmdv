@@ -3,411 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GMDV · ESALQ/USP</title>
-<meta name="description" content="Laboratório de Genética Molecular do Desenvolvimento Vegetal (GMDV) — ESALQ/USP, Piracicaba. Plant Developmental Molecular Genetics Lab.">
-<link rel="icon" href="logo.webp">
+<title>GMDV · Nogueira's Lab · ESALQ/USP</title>
+<meta name="description" content="Laboratório de Genética Molecular do Desenvolvimento Vegetal (GMDV) — Nogueira's lab, ESALQ/USP, Piracicaba. Laboratory of Molecular Genetics of Plant Development.">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: laboratório de ponta — preciso, vivo, tecnológico.
-   IDEA: a página é um "microscópio": uma hélice de DNA gira no fundo e as seções se revelam ao rolar.
-   PICTURE: hélice 3D em canvas atrás do herói + a logo num disco luminoso.
-   COLOUR and TYPE: noite verde-escura, verde-folha e dourado da logo; Space Grotesk + Inter.
-   LAYOUT: cabeçalho fixo com PT/EN, herói em tela cheia, faixas de conteúdo, rodapé. */
-:root{--bg:#06110b;--bg2:#0b1c12;--card:#0f2418;--line:#1f3b29;--ink:#e9f3ea;--mute:#9db5a3;--green:#46c45a;--leaf:#2f8a1f;--gold:#f2b705;--tomato:#ff5a3c}
+:root{--ink:#1d231d;--mute:#5a645b;--line:#dde3da;--soft:#f5f7f2;--green:#2f6b1e;--dark:#1f4a14;--gold:#b88a00}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.f{font-family:"Space Grotesk",Inter,sans-serif}
-h2{font-size:clamp(30px,4vw,46px);line-height:1.06;margin:0 0 14px;font-weight:700;text-wrap:balance}
-h3{font-size:19px;line-height:1.25;margin:0 0 6px}
-a{color:inherit}
-.band{padding:clamp(56px,8vw,112px) max(5vw,16px);position:relative}
-.wrap{max-width:1240px;margin:0 auto;position:relative}
-.lead{color:var(--mute);max-width:64ch;margin:0 0 36px;font-size:17px}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.on{opacity:1;transform:none}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 12px}
+h2{font-size:30px}h3{font-size:19px}
+a{color:var(--green)}a:hover{color:var(--dark)}
+p{margin:0 0 14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:70ch}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:40px;height:auto}
+.brand b{font:600 18px "Source Serif 4",serif}
+.brand span{display:block;font-size:13px;color:var(--mute);line-height:1.2}
+nav{display:flex;gap:2px 18px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:15.5px;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.act{border-color:var(--green);color:var(--green)}
+.lang{font-size:14.5px;color:var(--mute)}
+.lang button{font:inherit;background:none;border:0;padding:8px 4px;cursor:pointer;color:var(--mute);min-height:40px}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:6px;min-width:44px;min-height:40px;font-size:18px;cursor:pointer}
+@media(max-width:860px){.menu{display:block}nav{display:none;width:100%;flex-direction:column;margin:0 0 10px;gap:0}nav.open{display:flex}nav a{padding:10px 0;border-bottom:1px solid var(--line)}}
+
+.hero{padding:56px 0 48px;border:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px;align-items:center}
+.hero h1{font-size:clamp(30px,4.2vw,44px);margin-bottom:6px}
+.hero .en{font:400 20px "Source Serif 4",serif;color:var(--mute);margin-bottom:22px;font-style:italic}
+.hero img{width:100%;max-width:220px;justify-self:center}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15.5px;margin-top:18px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero img{max-width:150px;order:-1}}
+
+.recent{background:var(--soft);border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.pub{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);padding:22px 24px}
+.pub .ref{font-size:14.5px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.pub h3{font-size:18px}
+.pub p{color:var(--mute);font-size:16px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px}
+.box{background:var(--soft);padding:22px 24px;border:1px solid var(--line)}
+.box ul{margin:0;padding-left:20px}
+@media(max-width:800px){.cols{grid-template-columns:1fr;gap:24px}}
+
+.proj{display:grid;gap:0}
+.proj details{border-bottom:1px solid var(--line)}
+.proj summary{cursor:pointer;padding:16px 0;font:600 18px "Source Serif 4",serif;list-style:none;display:flex;gap:12px;align-items:baseline}
+.proj summary::before{content:"+";color:var(--green);font-family:"Source Sans 3",sans-serif;width:14px;flex:none}
+.proj details[open] summary::before{content:"–"}
+.proj details p{padding:0 0 16px 26px;color:var(--mute);max-width:80ch}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tools li{border:1px solid var(--line);padding:4px 12px;font-size:15px;border-radius:3px;background:#fff}
+
+.ptools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 20px}
+.ptools input{font:16px "Source Sans 3",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:4px;width:min(100%,340px)}
+.ptools input:focus{outline:2px solid var(--green);border-color:var(--green)}
+.year{font:600 20px "Source Serif 4",serif;color:var(--green);margin:24px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{padding:8px 0}
+.plist .j{color:var(--mute);font-size:15.5px}
+blockquote{margin:0 0 20px;font:italic 18px "Source Serif 4",serif;color:var(--mute)}
+
+.pi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.plinks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.people{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0}
+@media(max-width:800px){.pi{grid-template-columns:1fr;gap:16px}}
+
+.news{list-style:none;padding:0;margin:0;columns:2;column-gap:40px}
+.news li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+.news span{display:block;font-size:14.5px;color:var(--mute)}
+@media(max-width:700px){.news{columns:1}}
+
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.contact h3{font-size:16px;font-family:"Source Sans 3",sans-serif;text-transform:none;color:var(--mute);font-weight:600;margin-bottom:4px}
+footer{background:var(--dark);color:#dfe8da;padding:28px 0;font-size:15px}
+footer a{color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 </style>
 </head>
 <body>
 
-<style>
-header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.solid{background:rgba(6,17,11,.82);backdrop-filter:blur(12px);border-color:var(--line)}
-.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px "Space Grotesk",sans-serif}
-.brand img{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(70,196,90,.5)}
-.brand small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}
-.nav{display:flex;gap:2px;margin-left:auto}
-.nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;color:var(--mute);transition:color .2s,background .2s}
-.nav a:hover,.nav a.act{color:var(--ink);background:rgba(70,196,90,.12)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg2);flex:none}
-.lang button{font:600 13.5px "Space Grotesk",sans-serif;border:0;background:none;color:var(--mute);min-width:44px;min-height:36px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--green);color:#04120a}
-.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
-@media(max-width:900px){.menu{display:block}.nav{position:absolute;top:64px;left:12px;right:12px;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:8px;display:none}.nav.open{display:flex}}
-</style>
-<header id="hdr">
-  <div class="bar">
-    <a class="brand" href="#inicio"><img src="logo.webp" alt=""><span>GMDV<small>ESALQ · USP</small></span></a>
-    <nav class="nav" id="nav" aria-label="Menu">
-      <a href="#sobre" data-i="nav_sobre">Sobre</a><a href="#pesquisa" data-i="nav_pesquisa">Pesquisa</a><a href="#destaques" data-i="nav_destaques">Destaques</a><a href="#equipe" data-i="nav_equipe">Equipe</a><a href="#historia" data-i="nav_historia">História</a><a href="#contato" data-i="nav_contato">Contato</a>
-    </nav>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><img src="logo.png" alt=""><div><b>GMDV</b><span>Nogueira's lab · ESALQ/USP</span></div></a>
     <button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
-    <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <nav id="nav">
+      <a href="#pesquisa" data-i="n1">Pesquisa</a><a href="#projetos" data-i="n2">Projetos</a><a href="#publicacoes" data-i="n3">Publicações</a><a href="#pessoas" data-i="n4">Pessoas</a><a href="#noticias" data-i="n5">Notícias</a><a href="#contato" data-i="n6">Contato</a>
+      <span class="lang" role="group" aria-label="Idioma / Language"><button data-l="pt" aria-pressed="true">PT</button> / <button data-l="en" aria-pressed="false">EN</button></span>
+    </nav>
   </div>
 </header>
 
-<style>
-.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:110px;overflow:hidden;background:radial-gradient(1200px 600px at 75% 40%,rgba(70,196,90,.16),transparent 60%),radial-gradient(800px 500px at 10% 90%,rgba(242,183,5,.10),transparent 60%),var(--bg)}
-#helix{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(70,196,90,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(70,196,90,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;width:100%}
-.kick{display:inline-flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;color:var(--gold);border:1px solid rgba(242,183,5,.35);background:rgba(242,183,5,.08);padding:6px 14px;border-radius:999px;margin:0 0 20px}
-.kick i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:1.02;margin:0 0 20px;font-weight:700;text-wrap:balance;letter-spacing:-.02em}
-.hero h1 span{background:linear-gradient(90deg,var(--green),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:18.5px;max-width:52ch;color:#c9dccd;margin:0 0 14px}
-.typed{font:500 17px "Space Grotesk",sans-serif;color:var(--green);min-height:1.6em;margin:0 0 28px}
-.typed b{display:inline-block;width:2px;height:1.1em;background:var(--green);vertical-align:-3px;margin-left:3px;animation:pulse 1s steps(1) infinite}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15.5px "Space Grotesk",sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.btn.p{background:linear-gradient(90deg,var(--green),#7bd84a);color:#04120a;box-shadow:0 10px 30px -10px rgba(70,196,90,.7)}
-.btn.s{border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.btn:hover{transform:translateY(-2px)}
-.seal{position:relative;aspect-ratio:1;max-width:480px;width:100%;justify-self:center}
-.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(70,196,90,.45);animation:spin 40s linear infinite}
-.ring.r2{inset:-6%;border:1px solid rgba(242,183,5,.18);animation-duration:70s;animation-direction:reverse}
-.ring::after{content:"";position:absolute;top:8%;left:50%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.disc{position:absolute;inset:9%;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(70,196,90,.12),0 0 80px rgba(70,196,90,.35),0 40px 80px -30px #000;display:grid;place-items:center;animation:float 6s ease-in-out infinite}
-.disc img{width:82%;height:82%;object-fit:contain;mix-blend-mode:multiply;border-radius:50%}
-@keyframes float{50%{transform:translateY(-10px)}}
-.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--line);border-radius:14px}
-.scroll-cue::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--green);animation:cue 1.8s infinite}
-@keyframes cue{to{transform:translateY(14px);opacity:0}}
-@media(max-width:820px){#helix{opacity:.35}.hero .wrap{grid-template-columns:1fr}.seal{max-width:300px;order:-1}.scroll-cue{display:none}}
-</style>
-<section class="hero band" id="inicio">
-  <canvas id="helix" aria-hidden="true"></canvas>
-  <div class="grid-bg" aria-hidden="true"></div>
+<section class="hero" id="inicio">
   <div class="wrap">
     <div>
-      <p class="kick"><i></i><span data-i="kick">Departamento de Ciências Biológicas · ESALQ/USP</span></p>
-      <h1 data-i="h1" data-html>Genética Molecular do <span>Desenvolvimento Vegetal</span></h1>
-      <p data-i="hero_p">Investigamos como pequenos RNAs conversam com hormônios vegetais para decidir quando uma planta floresce, como o ovário vira fruto e por que uma semente se forma.</p>
-      <p class="typed" aria-live="off"><span id="typed"></span><b></b></p>
-      <div class="btns"><a class="btn p" href="#pesquisa" data-i="cta1">Nossa pesquisa</a><a class="btn s" href="#contato" data-i="cta2">Fale com o lab</a></div>
-    </div>
-    <div class="seal"><div class="ring r2"></div><div class="ring"></div><div class="disc"><img src="logo.webp" alt="Logo GMDV"></div></div>
-  </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
-</section>
-
-<style>
-.stats{background:var(--bg2);border-block:1px solid var(--line);padding:34px max(5vw,16px)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.stat b{display:block;font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif;color:var(--green)}
-.stat span{color:var(--mute);font-size:14.5px}
-@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<div class="stats">
-  <div class="wrap">
-    <div class="stat rv"><b data-count="2011">0</b><span data-i="s1">início das atividades</span></div>
-    <div class="stat rv"><b data-count="15" data-suf="+">0</b><span data-i="s2">anos de pesquisa</span></div>
-    <div class="stat rv"><b id="nLines">0</b><span data-i="s3">linhas de pesquisa</span></div>
-    <div class="stat rv"><b id="nNews">0</b><span data-i="s4">destaques na imprensa</span></div>
-  </div>
-</div>
-
-<style>
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.about p{margin:0 0 14px;color:#c9dccd;max-width:62ch}
-.pipe{display:grid;gap:14px}
-.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative}
-.step .n{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif}
-.step p{margin:0;color:var(--mute);font-size:15px}
-.step:not(:last-child)::after{content:"";position:absolute;left:43px;bottom:-15px;width:2px;height:16px;background:linear-gradient(var(--green),transparent)}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
-</style>
-<section class="band" id="sobre">
-  <div class="wrap about">
-    <div class="rv">
-      <h2 data-i="about_h">Do gene à forma da planta</h2>
-      <p data-i="about_p1">O GMDV estuda os mecanismos moleculares que controlam o desenvolvimento das plantas. Nosso foco são os pequenos RNAs regulatórios, em especial os microRNAs, e como eles interagem com fitormônios como a giberelina e as estrigolactonas.</p>
-      <p data-i="about_p2">Usamos o tomateiro (Solanum lycopersicum) como modelo principal, com trabalhos também em cana-de-açúcar, para entender processos que pesam na produtividade: florescimento, frutificação, formação de sementes e arquitetura da planta.</p>
-      <p data-i="about_p3">O laboratório é coordenado pelo Prof. Fabio Tebaldi Silveira Nogueira e conta com apoio da FAPESP.</p>
-    </div>
-    <div class="pipe rv">
-      <div class="step"><span class="n" style="background:rgba(70,196,90,.15);color:var(--green)">RNA</span><div><h3 data-i="p1h">Pequenos RNAs</h3><p data-i="p1">microRNAs regulam a expressão de genes-chave.</p></div></div>
-      <div class="step"><span class="n" style="background:rgba(242,183,5,.15);color:var(--gold)">GA</span><div><h3 data-i="p2h">Hormônios</h3><p data-i="p2">Giberelina e estrigolactonas modulam essas vias.</p></div></div>
-      <div class="step"><span class="n" style="background:rgba(255,90,60,.15);color:var(--tomato)">🍅</span><div><h3 data-i="p3h">Flor, fruto e semente</h3><p data-i="p3">O resultado aparece na forma e na produtividade da planta.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<style>
-#pesquisa{background:linear-gradient(180deg,var(--bg),var(--bg2))}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
-.card{--x:50%;--y:50%;background:radial-gradient(400px circle at var(--x) var(--y),rgba(70,196,90,.14),transparent 45%),var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s}
-.card:hover{transform:translateY(-4px);border-color:rgba(70,196,90,.55)}
-.card svg{width:56px;height:56px}
-.card p{margin:0;color:var(--mute);font-size:15.5px}
-</style>
-<section class="band" id="pesquisa">
-  <div class="wrap">
-    <div class="rv"><h2 data-i="res_h">Linhas de pesquisa</h2><p class="lead" data-i="res_p">Cada linha parte da mesma pergunta: como uma pequena molécula de RNA muda o destino de um órgão inteiro da planta?</p></div>
-    <div class="grid" id="lines"></div>
-  </div>
-</section>
-
-<style>
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
-.filters button{font:500 14.5px "Space Grotesk",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;transition:all .2s}
-.filters button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#04120a}
-.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.item{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;transition:transform .25s,border-color .25s;animation:pop .45s both}
-@keyframes pop{from{opacity:0;transform:scale(.97)}}
-a.item:hover{transform:translateY(-3px);border-color:rgba(242,183,5,.6)}
-.meta{display:flex;justify-content:space-between;gap:10px;font:500 13.5px "Space Grotesk",sans-serif}
-.when{color:var(--gold);white-space:nowrap}.tag{color:var(--mute);text-align:right}
-.item p{margin:0;color:var(--mute);font-size:15px}
-.go{margin-top:auto;font:600 14px "Space Grotesk",sans-serif;color:var(--green)}
-</style>
-<section class="band" id="destaques">
-  <div class="wrap">
-    <div class="rv"><h2 data-i="news_h">Destaques e notícias</h2><p class="lead" data-i="news_p">Resultados do grupo que chegaram à imprensa. Os links abrem a matéria original.</p></div>
-    <div class="filters" id="filters" role="group"></div>
-    <div class="news" id="news"></div>
-  </div>
-</section>
-
-<style>
-#equipe{background:var(--bg2);border-block:1px solid var(--line)}
-.pi{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(120deg,rgba(70,196,90,.12),rgba(242,183,5,.06));border:1px solid var(--line);border-radius:22px;padding:26px;max-width:820px;margin-bottom:34px}
-.av{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--green),var(--gold),var(--green));display:grid;place-items:center;font:700 38px "Space Grotesk",sans-serif;color:#04120a}
-.pi p{margin:4px 0 0;color:var(--mute)}
-.people{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
-.people li{font:500 15px "Space Grotesk",sans-serif;padding:10px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-.people li b{color:var(--gold);font-weight:500}
-.note{font-size:13.5px;color:var(--mute);margin-top:16px}
-@media(max-width:560px){.pi{grid-template-columns:1fr}.av{width:84px;height:84px;font-size:28px}}
-</style>
-<section class="band" id="equipe">
-  <div class="wrap">
-    <div class="rv"><h2 data-i="team_h">Equipe</h2><p class="lead" data-i="team_p">Pesquisadores, pós-doutorandos e estudantes de pós-graduação e iniciação científica.</p></div>
-    <div class="pi rv">
-      <div class="av" aria-hidden="true">FN</div>
-      <div><h3>Prof. Dr. Fabio Tebaldi Silveira Nogueira</h3><p data-i="pi_role">Coordenador · Departamento de Ciências Biológicas, ESALQ/USP</p><p data-i="pi_bio">Engenheiro agrônomo; coordena os projetos sobre microRNAs no desenvolvimento de flores e frutos do tomateiro.</p></div>
-    </div>
-    <h3 data-i="members">Integrantes</h3>
-    <ul class="people" id="people"></ul>
-    <p class="note" data-i="team_note">Atualize a lista da equipe no arquivo conteudo.js.</p>
-  </div>
-</section>
-
-<style>
-.tl{position:relative;display:grid;gap:30px;padding-left:40px;max-width:820px}
-.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--line)}
-.tl .fill{position:absolute;left:11px;top:6px;width:3px;border-radius:3px;background:linear-gradient(var(--gold),var(--green));height:0;transition:height .2s linear}
-.ev{position:relative}
-.ev::before{content:"";position:absolute;left:-37px;top:6px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:3px solid var(--green);box-shadow:0 0 14px rgba(70,196,90,.6)}
-.ev b{font:700 24px "Space Grotesk",sans-serif;color:var(--green)}
-.ev p{margin:2px 0 0;color:#c9dccd}
-</style>
-<section class="band" id="historia">
-  <div class="wrap">
-    <div class="rv"><h2 data-i="hist_h">Nossa história</h2><p class="lead" data-i="hist_p">De Botucatu a Piracicaba: um grupo que cresceu junto com suas plantas.</p></div>
-    <div class="tl" id="tl"><div class="fill" id="tlfill"></div></div>
-  </div>
-</section>
-
-<style>
-#contato{background:linear-gradient(180deg,var(--bg),var(--bg2))}
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
-.info{display:grid;gap:16px;align-content:start}
-.info div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.info span{display:block;font:600 13.5px "Space Grotesk",sans-serif;color:var(--green);margin-bottom:2px}
-.info a{text-decoration:none;font-weight:600}
-.copy{font:500 13px "Space Grotesk",sans-serif;margin-left:10px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px}
-label{font:600 14.5px "Space Grotesk",sans-serif;display:grid;gap:6px}
-input,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-input:focus,textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
-form .btn{border:0;cursor:pointer;justify-self:start}
-#msg{margin:0;font-size:15px;color:var(--green);min-height:1.5em}
-@media(max-width:820px){.contact{grid-template-columns:1fr}}
-</style>
-<section class="band" id="contato">
-  <div class="wrap">
-    <div class="rv"><h2 data-i="ct_h">Contato</h2><p class="lead" data-i="ct_p">Interessado em pós-graduação, iniciação científica ou colaborações? Escreva para o laboratório.</p></div>
-    <div class="contact">
-      <div class="info rv">
-        <div><span data-i="email">E-mail</span><a href="mailto:ftsnogue@usp.br">ftsnogue@usp.br</a><button class="copy" type="button" id="copy" data-i="copy">Copiar</button></div>
-        <div><span data-i="phone">Telefone</span><a href="tel:+551934294052">(+55 19) 3429-4052</a></div>
-        <div><span data-i="addr">Endereço</span><span style="all:unset" data-i="addr_t" data-html>Departamento de Ciências Biológicas — ESALQ/USP<br>Av. Pádua Dias, 11 · Vila Independência<br>13418-260 · Piracicaba, SP · Brasil</span></div>
+      <h1>Laboratório de Genética Molecular do Desenvolvimento Vegetal</h1>
+      <p class="en">Laboratory of Molecular Genetics of Plant Development (Nogueira's lab)</p>
+      <p class="lead" data-i="intro">Estudamos como as plantas formam seus órgãos vegetativos e reprodutivos e como ajustam esse desenvolvimento ao ambiente — com foco em microRNAs, fatores de transcrição, fitormônios e reguladores epigenéticos. Departamento de Ciências Biológicas, ESALQ/USP, Piracicaba.</p>
+      <div class="links">
+        <a href="https://scholar.google.com.br/citations?user=vj8f94kAAAAJ&hl=pt-BR">Google Scholar</a>
+        <a href="http://lattes.cnpq.br/0438944908283624">Lattes</a>
+        <a href="https://orcid.org/0000-0001-6613-4069">ORCID</a>
+        <a href="https://www.instagram.com/gmdv.lab">Instagram @gmdv.lab</a>
       </div>
-      <form id="f" class="rv" novalidate>
-        <label><span data-i="f_name">Nome</span><input id="fn" autocomplete="name" required></label>
-        <label><span data-i="f_mail">E-mail</span><input id="fe" type="email" autocomplete="email" required></label>
-        <label><span data-i="f_msg">Mensagem</span><textarea id="fm" rows="5" required></textarea></label>
-        <button class="btn p" type="submit" data-i="f_send">Preparar e-mail</button>
-        <p id="msg" role="status"></p>
-      </form>
+    </div>
+    <img src="logo.png" alt="Logo do GMDV">
+  </div>
+</section>
+
+<section class="recent">
+  <div class="wrap">
+    <h2 data-i="rec_h">Publicações recentes</h2>
+    <div class="two" id="recent"></div>
+  </div>
+</section>
+
+<section id="pesquisa">
+  <div class="wrap cols">
+    <div>
+      <h2 data-i="res_h">Pesquisa</h2>
+      <div data-i="res_body" data-html></div>
+    </div>
+    <aside>
+      <div class="box">
+        <h3 data-i="tools_h">Ferramentas</h3>
+        <ul class="tools" id="tools"></ul>
+      </div>
+      <div class="box" style="margin-top:20px">
+        <h3 data-i="models_h">Modelos de estudo</h3>
+        <p class="muted" style="margin:0" data-i="models">Tomateiro, Arabidopsis, cana-de-açúcar e maracujá (Passiflora).</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <h2 data-i="proj_h">Projetos principais</h2>
+    <p class="lead" data-i="proj_p">Clique em um projeto para ler o resumo.</p>
+    <div class="proj" id="proj"></div>
+  </div>
+</section>
+
+<section id="publicacoes">
+  <div class="wrap">
+    <h2 data-i="pub_h">Publicações</h2>
+    <blockquote>“The joy of discovery is certainly the liveliest that the mind of man can ever feel.” — Claude Bernard</blockquote>
+    <div class="ptools">
+      <label for="q" class="muted" data-i="search">Buscar</label>
+      <input id="q" type="search" placeholder="miR156, tomato, sugarcane…">
+      <span class="muted" id="count"></span>
+    </div>
+    <div id="pubs"></div>
+    <p style="margin-top:24px"><span data-i="full">Lista completa no</span> <a href="https://scholar.google.com.br/citations?user=vj8f94kAAAAJ&hl=pt-BR">Google Scholar</a> · <a href="http://lattes.cnpq.br/0438944908283624">Lattes</a>.</p>
+  </div>
+</section>
+
+<section id="pessoas">
+  <div class="wrap">
+    <h2 data-i="ppl_h">Pessoas</h2>
+    <div class="pi">
+      <div>
+        <h3>Prof. Fabio Tebaldi Silveira Nogueira</h3>
+        <p class="muted" data-i="pi_role">Professor Associado (Livre-docente) · Coordenador do GMDV<br>Departamento de Ciências Biológicas (LCB), ESALQ/USP</p>
+        <p data-i="pi_bio">Graduação e mestrado na Universidade Federal de Viçosa (UFV), doutorado no CEBMEG/UNICAMP e pós-doutorado no Cold Spring Harbor Laboratory (EUA), onde estudou a mobilidade de pequenos RNAs.</p>
+        <ul class="plinks">
+          <li><a href="http://lattes.cnpq.br/0438944908283624">Currículo Lattes</a></li>
+          <li><a href="https://orcid.org/0000-0001-6613-4069">ORCID 0000-0001-6613-4069</a></li>
+          <li><a href="https://scholar.google.com.br/citations?user=vj8f94kAAAAJ&hl=pt-BR">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Fabio_Nogueira7">ResearchGate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i="hist_h">Sobre o laboratório</h3>
+        <p data-i="hist">O GMDV foi criado em 2011 na UNESP, em Botucatu (SP). Desde então cresceu em pessoas e em projetos. Em 2014, o laboratório inteiro mudou-se para o campus da ESALQ/USP, em Piracicaba.</p>
+        <h3 style="margin-top:24px" data-i="part_h">Parceiros</h3>
+        <ul id="partners" style="padding-left:20px;margin:0"></ul>
+      </div>
+    </div>
+    <div id="teamwrap" hidden>
+      <h3 style="margin-top:32px" data-i="team_h">Equipe</h3>
+      <ul class="people" id="team"></ul>
     </div>
   </div>
 </section>
 
-<style>
-footer{background:#030a06;color:var(--mute);padding:40px max(5vw,16px) 28px;font-size:15px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
-footer img{width:60px;height:60px;border-radius:50%;background:#fff}
-footer .fl{display:flex;gap:14px;align-items:center}
-footer b{font:700 20px "Space Grotesk",sans-serif;color:var(--ink)}
-footer nav{display:flex;flex-wrap:wrap;gap:4px 16px}
-footer nav a{text-decoration:none;padding:8px 0}
-footer small{display:block;width:100%;font-size:13px;border-top:1px solid var(--line);padding-top:16px}
-</style>
+<section id="noticias">
+  <div class="wrap">
+    <h2 data-i="news_h">Notícias e opiniões</h2>
+    <ul class="news" id="news"></ul>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <h2 data-i="ct_h">Contato</h2>
+    <div class="contact">
+      <div><h3 data-i="addr_h">Endereço</h3><p>Departamento de Ciências Biológicas (LCB)<br>ESALQ/USP — Av. Pádua Dias, 11<br>13418-900 · Piracicaba, SP · Brasil</p></div>
+      <div><h3 data-i="tel_h">Telefones</h3><p><span data-i="office">Sala do professor</span>: <a href="tel:+551934294221">+55 19 3429-4221</a><br><span data-i="lab">Laboratório</span>: <a href="tel:+551934294169">+55 19 3429-4169</a></p></div>
+      <div><h3>E-mail</h3><p><a href="mailto:ftsnogue@usp.br">ftsnogue@usp.br</a><br><a href="https://www.instagram.com/gmdv.lab">Instagram @gmdv.lab</a></p></div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    <div class="fl"><img src="logo.webp" alt=""><div><b>GMDV</b><br><span data-i="foot_t">Genética Molecular do Desenvolvimento Vegetal · ESALQ/USP</span></div></div>
-    <nav aria-label="Footer"><a href="#sobre" data-i="nav_sobre">Sobre</a><a href="#pesquisa" data-i="nav_pesquisa">Pesquisa</a><a href="#destaques" data-i="nav_destaques">Destaques</a><a href="#contato" data-i="nav_contato">Contato</a><a href="https://www.esalq.usp.br">ESALQ</a></nav>
-    <small>© <span id="yr"></span> <span data-i="foot_c">Laboratório de Genética Molecular do Desenvolvimento Vegetal — Universidade de São Paulo.</span></small>
+    <span>© <span id="yr"></span> GMDV — ESALQ/USP</span>
+    <span><a href="https://www.esalq.usp.br">ESALQ</a> · <a href="https://www.usp.br">USP</a></span>
   </div>
 </footer>
 
 <script src="conteudo.js"></script>
 <script>
 {
-const S=window.SITE||{linhas:[],noticias:[],equipe:[],historia:[]};
+const S=window.SITE||{};
 const T={
- nav_sobre:['Sobre','About'],nav_pesquisa:['Pesquisa','Research'],nav_destaques:['Destaques','Highlights'],nav_equipe:['Equipe','Team'],nav_historia:['História','History'],nav_contato:['Contato','Contact'],
- kick:['Departamento de Ciências Biológicas · ESALQ/USP','Department of Biological Sciences · ESALQ/USP'],
- h1:['Genética Molecular do <span>Desenvolvimento Vegetal</span>','Plant Developmental <span>Molecular Genetics</span>'],
- hero_p:['Investigamos como pequenos RNAs conversam com hormônios vegetais para decidir quando uma planta floresce, como o ovário vira fruto e por que uma semente se forma.','We study how small RNAs talk to plant hormones to decide when a plant flowers, how an ovary becomes a fruit and why a seed forms.'],
- cta1:['Nossa pesquisa','Our research'],cta2:['Fale com o lab','Contact the lab'],
- s1:['início das atividades','lab founded'],s2:['anos de pesquisa','years of research'],s3:['linhas de pesquisa','research lines'],s4:['destaques na imprensa','press highlights'],
- about_h:['Do gene à forma da planta','From gene to plant form'],
- about_p1:['O GMDV estuda os mecanismos moleculares que controlam o desenvolvimento das plantas. Nosso foco são os pequenos RNAs regulatórios, em especial os microRNAs, e como eles interagem com fitormônios como a giberelina e as estrigolactonas.','GMDV studies the molecular mechanisms that control plant development. We focus on small regulatory RNAs, especially microRNAs, and how they interact with plant hormones such as gibberellin and strigolactones.'],
- about_p2:['Usamos o tomateiro (Solanum lycopersicum) como modelo principal, com trabalhos também em cana-de-açúcar, para entender processos que pesam na produtividade: florescimento, frutificação, formação de sementes e arquitetura da planta.','Tomato (Solanum lycopersicum) is our main model, with work in sugarcane too, to understand processes that drive yield: flowering, fruit set, seed formation and plant architecture.'],
- about_p3:['O laboratório é coordenado pelo Prof. Fabio Tebaldi Silveira Nogueira e conta com apoio da FAPESP.','The lab is led by Prof. Fabio Tebaldi Silveira Nogueira and funded by FAPESP.'],
- p1h:['Pequenos RNAs','Small RNAs'],p1:['microRNAs regulam a expressão de genes-chave.','microRNAs regulate the expression of key genes.'],
- p2h:['Hormônios','Hormones'],p2:['Giberelina e estrigolactonas modulam essas vias.','Gibberellin and strigolactones tune these pathways.'],
- p3h:['Flor, fruto e semente','Flower, fruit and seed'],p3:['O resultado aparece na forma e na produtividade da planta.','The outcome shows in plant form and yield.'],
- res_h:['Linhas de pesquisa','Research lines'],res_p:['Cada linha parte da mesma pergunta: como uma pequena molécula de RNA muda o destino de um órgão inteiro da planta?','Every line starts from the same question: how does a tiny RNA molecule change the fate of a whole plant organ?'],
- news_h:['Destaques e notícias','Highlights and news'],news_p:['Resultados do grupo que chegaram à imprensa. Os links abrem a matéria original.','Results from the group that made the news. Links open the original story (mostly in Portuguese).'],
- all:['Todos','All'],read:['Ler matéria →','Read story →'],nodate:['sem data','undated'],
- team_h:['Equipe','Team'],team_p:['Pesquisadores, pós-doutorandos e estudantes de pós-graduação e iniciação científica.','Researchers, postdocs, graduate and undergraduate students.'],
- pi_role:['Coordenador · Departamento de Ciências Biológicas, ESALQ/USP','Principal investigator · Department of Biological Sciences, ESALQ/USP'],
- pi_bio:['Engenheiro agrônomo; coordena os projetos sobre microRNAs no desenvolvimento de flores e frutos do tomateiro.','Agronomist; leads the projects on microRNAs in tomato flower and fruit development.'],
- members:['Integrantes','Members'],team_note:['Atualize a lista da equipe no arquivo conteudo.js.','Team list is edited in conteudo.js.'],
- hist_h:['Nossa história','Our history'],hist_p:['De Botucatu a Piracicaba: um grupo que cresceu junto com suas plantas.','From Botucatu to Piracicaba: a group that grew alongside its plants.'],
- ct_h:['Contato','Contact'],ct_p:['Interessado em pós-graduação, iniciação científica ou colaborações? Escreva para o laboratório.','Interested in graduate studies, undergraduate research or collaborations? Write to the lab.'],
- email:['E-mail','Email'],phone:['Telefone','Phone'],addr:['Endereço','Address'],copy:['Copiar','Copy'],copied:['Copiado!','Copied!'],
- addr_t:['Departamento de Ciências Biológicas — ESALQ/USP<br>Av. Pádua Dias, 11 · Vila Independência<br>13418-260 · Piracicaba, SP · Brasil','Department of Biological Sciences — ESALQ/USP<br>Av. Pádua Dias, 11 · Vila Independência<br>13418-260 · Piracicaba, SP · Brazil'],
- f_name:['Nome','Name'],f_mail:['E-mail','Email'],f_msg:['Mensagem','Message'],f_send:['Preparar e-mail','Write email'],
- f_err:['Preencha nome, e-mail e mensagem.','Please fill in name, email and message.'],f_ok:['Abrindo seu programa de e-mail… se não abrir, escreva para ftsnogue@usp.br.','Opening your email app… if nothing opens, write to ftsnogue@usp.br.'],
- foot_t:['Genética Molecular do Desenvolvimento Vegetal · ESALQ/USP','Plant Developmental Molecular Genetics · ESALQ/USP'],
- foot_c:['Laboratório de Genética Molecular do Desenvolvimento Vegetal — Universidade de São Paulo.','Plant Developmental Molecular Genetics Lab — University of São Paulo.'],
- typed:[['microRNAs','giberelina','estrigolactonas','tomate sem sementes','florescimento','cana-de-açúcar'],['microRNAs','gibberellin','strigolactones','seedless tomato','flowering','sugarcane']]
+ n1:['Pesquisa','Research'],n2:['Projetos','Projects'],n3:['Publicações','Publications'],n4:['Pessoas','People'],n5:['Notícias','News'],n6:['Contato','Contact'],
+ intro:['Estudamos como as plantas formam seus órgãos vegetativos e reprodutivos e como ajustam esse desenvolvimento ao ambiente — com foco em microRNAs, fatores de transcrição, fitormônios e reguladores epigenéticos. Departamento de Ciências Biológicas, ESALQ/USP, Piracicaba.','We study how plants form their vegetative and reproductive organs and how they tune this development to the environment — with a focus on microRNAs, transcription factors, plant hormones and epigenetic regulators. Department of Biological Sciences, ESALQ/USP, Piracicaba, Brazil.'],
+ rec_h:['Publicações recentes','Recent publications'],
+ res_h:['Pesquisa','Research'],
+ res_body:[
+  '<p>As plantas são seres muito interessantes! Diferente dos animais, são extremamente plásticas em responder a mudanças no ambiente e conseguem moldar o próprio desenvolvimento, gerando novos tecidos e órgãos ao longo de todo o ciclo de vida.</p><p>Nosso grupo estuda a formação de órgãos vegetativos e reprodutivos e como as plantas os moldam em resposta ao ambiente — em especial os mecanismos moleculares envolvidos, que incluem fatores de transcrição, fatores epigenéticos (como remodeladores de cromatina) e pequenos RNAs não codificantes (sRNAs).</p><p>sRNAs de 19 a 25 nucleotídeos regulam a expressão gênica em nível transcricional e pós-transcricional. Entre eles, siRNAs e microRNAs têm papéis cruciais no desenvolvimento. Com sequenciamento em larga escala identificamos centenas de sRNAs — por exemplo, os associados à dormência e ao desenvolvimento de gemas axilares da cana-de-açúcar — e uma classe emergente, os fragmentos derivados de tRNA (tRFs), que podem atuar na diferenciação celular.</p><p>Estudamos as interações entre microRNAs e fitormônios no florescimento e no desenvolvimento do fruto, o papel de microRNAs específicos em flores, frutos e enraizamento, e o papel de fatores epigenéticos na resposta ao ambiente. Mais recentemente, passamos a investigar como sRNAs extracelulares entram e saem das células vegetais e se interagem com o microbioma da rizosfera.</p>',
+  '<p>Plants are very interesting living beings! Unlike animals, they are extremely plastic in responding to changes in the environment and can shape their own development, generating new tissues and organs throughout their entire life cycle.</p><p>Our group studies the formation of vegetative and reproductive organs and how plants shape them in response to the environment — in particular the underlying molecular mechanisms, which involve transcription factors, epigenetic factors (such as chromatin remodelers) and small non-coding RNAs (sRNAs).</p><p>sRNAs of 19–25 nt regulate gene expression transcriptionally and post-transcriptionally. Among them, siRNAs and microRNAs play crucial roles in development. Using deep sequencing we identified hundreds of sRNAs — for example, those associated with axillary bud dormancy and development in sugarcane — and an emerging class, tRNA-derived fragments (tRFs), that may have roles in cell differentiation.</p><p>We study the interactions between microRNAs and phytohormones in flowering and fruit development, the roles of specific miRNAs in flower and fruit development and rooting, and the roles of epigenetic factors in plant responses to the environment. More recently, we became interested in how extracellular sRNAs move in and out of plant cells and whether they interact with the rhizosphere microbiome.</p>'],
+ tools_h:['Ferramentas','Tools'],models_h:['Modelos de estudo','Model systems'],
+ models:['Tomateiro, Arabidopsis, cana-de-açúcar e maracujá (Passiflora).','Tomato, Arabidopsis, sugarcane and passion fruit (Passiflora).'],
+ proj_h:['Projetos principais','Main projects'],proj_p:['Clique em um projeto para ler o resumo.','Click a project to read its summary.'],
+ pub_h:['Publicações','Publications'],search:['Buscar','Search'],full:['Lista completa no','Full list on'],
+ ppl_h:['Pessoas','People'],
+ pi_role:['Professor Associado (Livre-docente) · Coordenador do GMDV<br>Departamento de Ciências Biológicas (LCB), ESALQ/USP','Associate Professor · Principal Investigator<br>Department of Biological Sciences (LCB), ESALQ/USP'],
+ pi_bio:['Graduação e mestrado na Universidade Federal de Viçosa (UFV), doutorado no CEBMEG/UNICAMP e pós-doutorado no Cold Spring Harbor Laboratory (EUA), onde estudou a mobilidade de pequenos RNAs.','Undergraduate and MSc at the Federal University of Viçosa (UFV), PhD at CEBMEG/UNICAMP and postdoc at Cold Spring Harbor Laboratory (USA), where he studied small RNA mobility.'],
+ hist_h:['Sobre o laboratório','About the lab'],
+ hist:['O GMDV foi criado em 2011 na UNESP, em Botucatu (SP). Desde então cresceu em pessoas e em projetos. Em 2014, o laboratório inteiro mudou-se para o campus da ESALQ/USP, em Piracicaba.','GMDV was created in 2011 at UNESP, Botucatu (SP, Brazil). Since then it has grown in people and projects. In 2014, the entire lab moved to the beautiful ESALQ/USP campus in Piracicaba.'],
+ part_h:['Parceiros','Partners'],team_h:['Equipe','Team'],
+ news_h:['Notícias e opiniões','News and views'],
+ ct_h:['Contato','Contact'],addr_h:['Endereço','Address'],tel_h:['Telefones','Phone'],office:['Sala do professor','Office'],lab:['Laboratório','Lab'],
+ read:['Ler artigo','Read paper'],res:['resultado(s)','result(s)']
 };
+const TOOLS=[['Clonagem','Cloning'],['Sequenciamento de nova geração','Next-generation sequencing'],['Plantas transgênicas e mutantes (CRISPR)','Transgenic and mutant plants (CRISPR)'],['Interação de proteínas','Protein interactions'],['ChIP','ChIP'],['Ensaios de luciferase','Luciferase assays'],['Hibridização in situ','In situ hybridization']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L='pt';try{L=localStorage.getItem('gmdv-lang')||((navigator.language||'pt').startsWith('pt')?'pt':'en')}catch(_){}
-const t=k=>(T[k]||['',''])[L==='pt'?0:1];
-const tx=o=>o?(o[L]||o.pt||''):'';
-const MES={pt:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
-const fdate=d=>{if(!d)return t('nodate');const[y,m]=d.split('-');return m?MES[L][+m-1]+' '+y:y};
+const I=()=>L==='pt'?0:1,t=k=>(T[k]||['',''])[I()],tx=o=>o?(o[L]||o.pt||''):'';
 
-const ic={
- flor:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#f2b70518" stroke="#f2b70555"/><path d="M28 14c5 6 5 14 0 20-5-6-5-14 0-20z" fill="#f2b705"/><path d="M28 34v12" stroke="#46c45a" stroke-width="3"/><path d="M28 42c-6-1-9-5-9-9 5 0 8 3 9 9z" fill="#46c45a"/></svg>',
- fruto:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#ff5a3c18" stroke="#ff5a3c55"/><circle cx="28" cy="31" r="13" fill="#ff5a3c"/><circle cx="23" cy="27" r="3.5" fill="#fff" opacity=".4"/><path d="M28 18l-6-3 6 1 6-1z" fill="#46c45a"/></svg>',
- semente:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#46c45a18" stroke="#46c45a55"/><ellipse cx="28" cy="30" rx="9" ry="13" fill="#d9b25a"/><path d="M28 19v22" stroke="#7a5a12" stroke-width="2"/></svg>',
- cana:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#46c45a18" stroke="#46c45a55"/><path d="M28 46V10M20 46V18M36 46V20" stroke="#46c45a" stroke-width="4" stroke-linecap="round"/><path d="M20 30l7-6M36 28l-8-6" stroke="#46c45a" stroke-width="2.5"/></svg>',
- rna:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#f2b70518" stroke="#f2b70555"/><path d="M19 10c18 8 0 26 18 36M37 10c-18 8 0 26-18 36" stroke="#cfe3d3" stroke-width="3" fill="none"/><path d="M22 19h12M22 37h12" stroke="#f2b705" stroke-width="2"/></svg>',
- horm:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#46c45a18" stroke="#46c45a55"/><path d="M28 13l12 7v14l-12 7-12-7V20z" fill="none" stroke="#46c45a" stroke-width="3"/><circle cx="28" cy="27" r="4" fill="#f2b705"/></svg>'
-};
-
-let cur=null;
+function pubs(){
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const list=(S.publicacoes||[]).filter(p=>!q||p.join(' ').toLowerCase().includes(q)).sort((a,b)=>b[0]-a[0]);
+ const by={};list.forEach(p=>(by[p[0]]=by[p[0]]||[]).push(p));
+ document.getElementById('pubs').innerHTML=Object.keys(by).sort((a,b)=>b-a).map(y=>`<div class="year">${esc(y)}</div><ul class="plist">${by[y].map(([,ti,j,l])=>`<li>${l?`<a href="${esc(l)}">${esc(ti)}</a>`:esc(ti)}<br><span class="j">${esc(j)}</span></li>`).join('')}</ul>`).join('');
+ document.getElementById('count').textContent=q?list.length+' '+t('res'):'';
+}
 function render(){
  document.documentElement.lang=L==='pt'?'pt-BR':'en';
- document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(el.hasAttribute('data-html'))el.innerHTML=v;else el.textContent=v});
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(el.hasAttribute('data-html')||/<br>/.test(v))el.innerHTML=v;else el.textContent=v});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
- document.getElementById('lines').innerHTML=S.linhas.map(l=>`<article class="card rv on">${ic[l.icone]||ic.rna}<h3>${esc(tx(l.titulo))}</h3><p>${esc(tx(l.texto))}</p></article>`).join('');
- const tags=[t('all'),...new Set(S.noticias.map(n=>tx(n.tema)))];
- if(!tags.includes(cur))cur=t('all');
- const F=document.getElementById('filters');F.setAttribute('aria-label',L==='pt'?'Filtrar por tema':'Filter by topic');
- F.innerHTML=tags.map(g=>`<button type="button" aria-pressed="${g===cur}" data-t="${esc(g)}">${esc(g)}</button>`).join('');
- document.getElementById('news').innerHTML=S.noticias.filter(n=>cur===t('all')||tx(n.tema)===cur).map((n,i)=>{
-  const inner=`<div class="meta"><span class="when">${esc(fdate(n.data))}</span><span class="tag">${esc(n.fonte||tx(n.tema))}</span></div><h3>${esc(tx(n.titulo))}</h3>${tx(n.resumo)?`<p>${esc(tx(n.resumo))}</p>`:''}${n.link?`<span class="go">${esc(t('read'))}</span>`:''}`;
-  return n.link?`<a class="item" style="animation-delay:${i*50}ms" href="${esc(n.link)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="item" style="animation-delay:${i*50}ms">${inner}</div>`}).join('');
- document.getElementById('people').innerHTML=S.equipe.map(p=>`<li>${esc(p.nome)}${tx(p.funcao)?` · <b>${esc(tx(p.funcao))}</b>`:''}</li>`).join('');
- const tl=document.getElementById('tl');tl.querySelectorAll('.ev').forEach(e=>e.remove());
- tl.insertAdjacentHTML('beforeend',S.historia.map(h=>`<div class="ev rv on"><b>${esc(h.ano)}</b><p>${esc(tx(h.texto))}</p></div>`).join(''));
- document.getElementById('nLines').dataset.count=S.linhas.length;document.getElementById('nNews').dataset.count=S.noticias.length;
- words=T.typed[L==='pt'?0:1];wi=0;ci=0;del=false;
+ document.getElementById('recent').innerHTML=(S.recentes||[]).map(r=>`<article class="pub"><div class="ref">${esc(r.ref)}</div><h3>${esc(tx(r.titulo))}</h3><p>${esc(tx(r.resumo))}</p><a href="${esc(r.link)}">${esc(t('read'))} →</a></article>`).join('');
+ document.getElementById('tools').innerHTML=TOOLS.map(x=>`<li>${esc(x[I()])}</li>`).join('');
+ document.getElementById('proj').innerHTML=(S.projetos||[]).map((p,i)=>`<details${i===0?' open':''}><summary>${esc(tx(p.titulo))}</summary><p>${esc(tx(p.texto))}</p></details>`).join('');
+ document.getElementById('partners').innerHTML=(S.parceiros||[]).map(p=>`<li>${esc(p)}</li>`).join('');
+ const team=S.equipe||[];document.getElementById('teamwrap').hidden=!team.length;
+ document.getElementById('team').innerHTML=team.map(p=>`<li>${p.lattes?`<a href="${esc(p.lattes)}">${esc(p.nome)}</a>`:esc(p.nome)}${tx(p.funcao)?` <span class="muted">— ${esc(tx(p.funcao))}</span>`:''}</li>`).join('');
+ document.getElementById('news').innerHTML=(S.noticias||[]).map(n=>`<li><a href="${esc(n.link)}">${esc(n.titulo)}</a><span>${esc(n.fonte)}</span></li>`).join('');
+ pubs();
 }
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;render()});
+document.getElementById('q').addEventListener('input',pubs);
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('gmdv-lang',L)}catch(_){}render()}));
-
-/* typed words */
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let words=[],wi=0,ci=0,del=false;const ty=document.getElementById('typed');
-function tick(){const w=words[wi]||'';if(RM){ty.textContent=words.join(' · ');return}
- ci+=del?-1:1;ty.textContent=w.slice(0,ci);
- let d=del?40:85;if(!del&&ci>=w.length){del=true;d=1500}else if(del&&ci<=0){del=false;wi=(wi+1)%words.length;d=300}
- setTimeout(tick,d)}
-render();tick();
-
-/* reveal + counters */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');
- e.target.querySelectorAll('[data-count]').forEach(c=>{const end=+c.dataset.count,suf=c.dataset.suf||'',st=end>1000?end-60:0,t0=performance.now();
-  const step=n=>{const p=Math.min(1,(n-t0)/1400),v=Math.round(st+(end-st)*(1-Math.pow(1-p,3)));c.textContent=v+suf;if(p<1)requestAnimationFrame(step)};RM?c.textContent=end+suf:requestAnimationFrame(step)});
- io.unobserve(e.target)}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-document.getElementById('nLines').dataset.count=S.linhas.length;
-
-/* card glow follows pointer */
-document.getElementById('lines').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')});
-
-/* header, active nav, timeline fill */
-const hdr=document.getElementById('hdr'),secs=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('#nav a')],tl=document.getElementById('tl'),fill=document.getElementById('tlfill');
-function onScroll(){hdr.classList.toggle('solid',scrollY>30);
- let id='';for(const s of secs)if(s.getBoundingClientRect().top<140)id=s.id;links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id));
- const r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/r.height));fill.style.height=(p*(r.height-12))+'px'}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
 const nav=document.getElementById('nav'),mb=document.getElementById('menu');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
-
-/* rotating DNA helix */
-const cv=document.getElementById('helix'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,run=true;
-function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);if(RM)requestAnimationFrame(draw)}
-const ro=new ResizeObserver(size);ro.observe(cv);size();
-function draw(time){
- cx.clearRect(0,0,W,H);const a=time*0.0006,n=46,narrow=W<820,x0=narrow?W*.5:W*.62,amp=Math.min(narrow?110:170,W*.22),top=-40,len=H+80;
- const pts=[];
- for(let i=0;i<n;i++){const y=top+i*len/(n-1),ph=i*0.42+a;
-  for(const k of[0,Math.PI]){const z=Math.cos(ph+k);pts.push({x:x0+Math.sin(ph+k)*amp,y,z,k,i})}}
- for(let i=0;i<n;i++){const A=pts[i*2],B=pts[i*2+1];const g=cx.createLinearGradient(A.x,0,B.x,0);g.addColorStop(0,'rgba(70,196,90,.35)');g.addColorStop(1,'rgba(242,183,5,.35)');
-  cx.strokeStyle=g;cx.lineWidth=1.5;cx.globalAlpha=.25+.25*(A.z+B.z+2)/4;cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke()}
- pts.sort((p,q)=>p.z-q.z);
- for(const p of pts){const s=3+3*(p.z+1),al=.25+.6*(p.z+1)/2;cx.globalAlpha=al;cx.fillStyle=p.k?'#f2b705':'#46c45a';cx.shadowColor=cx.fillStyle;cx.shadowBlur=12*(p.z+1);cx.beginPath();cx.arc(p.x,p.y,s,0,6.283);cx.fill()}
- cx.shadowBlur=0;cx.globalAlpha=1;
- if(run&&!RM)requestAnimationFrame(draw)}
-new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(draw)}run=v}).observe(cv);
-requestAnimationFrame(draw);
-
-/* contact */
-document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('ftsnogue@usp.br');b.textContent=t('copied')}catch(_){}setTimeout(()=>b.textContent=t('copy'),2000)});
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('msg');
- const n=document.getElementById('fn').value.trim(),em=document.getElementById('fe').value.trim(),tx2=document.getElementById('fm').value.trim();
- if(!n||!em||!tx2){m.textContent=t('f_err');return}
- m.textContent=t('f_ok');location.href='mailto:ftsnogue@usp.br?subject='+encodeURIComponent('GMDV — '+n)+'&body='+encodeURIComponent(tx2+'\n\n'+n+' <'+em+'>')});
+const secs=[...document.querySelectorAll('section[id]')],links=[...nav.querySelectorAll('a')];
+addEventListener('scroll',()=>{let id='';for(const s of secs)if(s.getBoundingClientRect().top<120)id=s.id;links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id))},{passive:true});
 document.getElementById('yr').textContent=new Date().getFullYear();
+render();
 }
 </script>
 </body>

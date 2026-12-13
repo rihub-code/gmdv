@@ -1,6 +1,6 @@
-# Site do GMDV — Genética Molecular do Desenvolvimento Vegetal (ESALQ/USP)
+# Site do GMDV — Nogueira's lab (ESALQ/USP)
 
-Site estático (HTML + CSS + JavaScript) em português e inglês, publicado gratuitamente pelo GitHub Pages, com HTTPS automático.
+Laboratório de Genética Molecular do Desenvolvimento Vegetal. Site estático em português e inglês, publicado pelo GitHub Pages com HTTPS.
 
 No ar em: https://rihub-code.github.io/gmdv/
 
@@ -8,44 +8,34 @@ No ar em: https://rihub-code.github.io/gmdv/
 
 | Arquivo | Para que serve |
 |---|---|
-| `index.html` | Estrutura e visual do site. Normalmente não precisa mexer. |
-| `conteudo.js` | **Todo o texto que muda**: linhas de pesquisa, notícias, equipe e história. |
-| `logo.webp` | Logo do laboratório. |
+| `conteudo.js` | **O que muda com frequência**: publicações recentes, projetos, lista de publicações, equipe, notícias e parceiros. |
+| `index.html` | Estrutura, visual e os textos fixos (pesquisa, sobre o laboratório, contato). |
+| `logo.png` | Logo do laboratório. |
 
-## Publicar pela primeira vez (uma vez só, ~10 min)
+## Atualizar o site
 
-1. Crie uma conta em https://github.com (de preferência uma conta do lab, por exemplo `gmdv-esalq`, com o e-mail institucional).
-2. Clique em **New repository**. Nome sugerido: `gmdv-esalq.github.io` (se a conta for `gmdv-esalq`). Marque **Public** e crie.
-3. Na página do repositório: **Add file → Upload files**, arraste os 3 arquivos (`index.html`, `conteudo.js`, `logo.webp`) e clique em **Commit changes**.
-4. Vá em **Settings → Pages**. Em *Source* escolha **Deploy from a branch**, branch **main**, pasta **/ (root)** e salve.
-5. Em 1–2 minutos o site estará em `https://gmdv-esalq.github.io` (ou `https://SEU-USUARIO.github.io/NOME-DO-REPO`).
+1. Abra `conteudo.js` no GitHub e clique no lápis (**Edit this file**).
+2. Edite e clique em **Commit changes**. O site se atualiza em 1–2 minutos.
 
-## Atualizar o site (qualquer membro do lab)
+Exemplos:
 
-1. Abra o repositório no GitHub e clique em `conteudo.js`.
-2. Clique no lápis ✏️ (**Edit this file**).
-3. Edite o texto. Cada texto tem versão em português (`pt`) e inglês (`en`). Exemplo para adicionar uma notícia, no topo da lista `noticias`:
-   ```js
-   { data: '2026-12', tema: { pt: 'Fruto', en: 'Fruit' },
-     titulo: { pt: 'Título da notícia', en: 'News title' },
-     resumo: { pt: 'Resumo curto.', en: 'Short summary.' },
-     link: 'https://link-da-materia', fonte: 'Fonte' },
-   ```
-   Exemplo para adicionar uma pessoa em `equipe`:
-   ```js
-   { nome: 'Maria Souza', funcao: { pt: 'doutoranda', en: 'PhD student' } },
-   ```
-4. Clique em **Commit changes**. O site se atualiza sozinho em 1–2 minutos.
+```js
+// nova publicação (na lista "publicacoes"; a ordem por ano é automática)
+['2026', 'Título do artigo', 'Revista vol(n):páginas', 'https://doi.org/...'],
 
-Cuidados: textos entre aspas simples `' '`, vírgula entre um item e outro. Se o site ficar em branco depois de uma edição, quase sempre é uma vírgula ou aspa faltando — abra o histórico (**History**) e compare, ou desfaça a última alteração.
+// membro da equipe (na lista "equipe"; com a lista vazia a seção não aparece)
+{ nome: 'Maria Souza', funcao: { pt: 'doutoranda', en: 'PhD student' }, lattes: 'http://lattes.cnpq.br/...' },
 
-## Dar acesso a outras pessoas
+// notícia (na lista "noticias")
+{ titulo: 'Título da matéria', fonte: 'Jornal', link: 'https://...' },
+```
 
-**Settings → Collaborators → Add people** e informe o usuário do GitHub da pessoa. Ela poderá editar e o histórico mostra quem mudou o quê. Para remover o acesso, é só tirar a pessoa da lista.
+Cuidados: textos entre aspas simples, vírgula entre os itens. Se a página ficar em branco depois de uma edição, quase sempre falta uma vírgula ou aspa — use **History** para comparar ou desfazer.
+
+## Acesso para outras pessoas
+
+**Settings → Collaborators → Add people**.
 
 ## Domínio próprio (opcional)
 
-- **Domínio .com.br** (ex.: `gmdv.com.br`): registre no https://registro.br. No painel do registro.br, crie um registro `CNAME` de `www` apontando para `gmdv-esalq.github.io`. Depois, em **Settings → Pages → Custom domain**, digite `www.gmdv.com.br` e marque **Enforce HTTPS**.
-- **Domínio da USP** (ex.: `gmdv.esalq.usp.br`): peça à STI da ESALQ um registro `CNAME` apontando para `gmdv-esalq.github.io` e configure o *Custom domain* do mesmo jeito.
-
-O certificado HTTPS é emitido automaticamente pelo GitHub nos dois casos.
+Em **Settings → Pages → Custom domain**. Para um endereço da USP (ex.: `gmdv.esalq.usp.br`), peça à STI da ESALQ um registro `CNAME` apontando para `rihub-code.github.io`.

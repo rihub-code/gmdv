@@ -1,123 +1,84 @@
 /* ============================================================
    CONTEÚDO DO SITE GMDV — edite só este arquivo para atualizar.
-   Cada texto tem duas versões: pt (português) e en (inglês).
-   Textos ficam entre aspas simples ' '. Se precisar de apóstrofo
-   dentro do texto, use \' (ex.: 'D\'Ávila').
+   Textos com duas versões: pt (português) e en (inglês).
+   Use aspas simples ' '. Para apóstrofo dentro do texto, use \'
    Não esqueça a vírgula entre um item e outro.
    ============================================================ */
 
 window.SITE = {
 
-  /* LINHAS DE PESQUISA
-     icone: flor, fruto, semente, horm, cana ou rna */
-  linhas: [
-    { icone: 'flor',
-      titulo: { pt: 'Florescimento', en: 'Flowering' },
-      texto:  { pt: 'Como a giberelina e os microRNAs miR156 e miR319 coordenam a transição para a fase reprodutiva no tomateiro.',
-                en: 'How gibberellin and the microRNAs miR156 and miR319 coordinate the shift to the reproductive phase in tomato.' } },
-    { icone: 'fruto',
-      titulo: { pt: 'Do ovário ao fruto', en: 'From ovary to fruit' },
-      texto:  { pt: 'Vias reguladas por microRNAs que definem o estabelecimento do ovário e o início da frutificação.',
-                en: 'MicroRNA-regulated pathways that set up the ovary and trigger fruit set.' } },
-    { icone: 'semente',
-      titulo: { pt: 'Formação de sementes', en: 'Seed formation' },
-      texto:  { pt: 'O papel do miR159 no desenvolvimento dos óvulos — base para os tomates sem sementes obtidos pelo grupo.',
-                en: 'The role of miR159 in ovule development — the basis for the seedless tomatoes produced by the group.' } },
-    { icone: 'horm',
-      titulo: { pt: 'Hormônios e pequenos RNAs', en: 'Hormones and small RNAs' },
-      texto:  { pt: 'Interação de giberelina e estrigolactonas com microRNAs no controle da floração e da produção de frutos.',
-                en: 'How gibberellin and strigolactones interact with microRNAs to control flowering and fruit yield.' } },
-    { icone: 'cana',
-      titulo: { pt: 'Arquitetura da cana-de-açúcar', en: 'Sugarcane architecture' },
-      texto:  { pt: 'Pequenos RNAs no controle da ramificação (perfilhamento) da cana.',
-                en: 'Small RNAs controlling branching (tillering) in sugarcane.' } },
-    { icone: 'rna',
-      titulo: { pt: 'Peptídeos de microRNAs', en: 'MicroRNA-encoded peptides' },
-      texto:  { pt: 'Transcritos primários de microRNAs que codificam peptídeos regulatórios.',
-                en: 'Primary microRNA transcripts that encode regulatory peptides.' } }
+  /* PUBLICAÇÕES RECENTES (destaque no topo) */
+  recentes: [
+    { ref: 'Soares et al. 2024 · New Phytologist', link: 'https://doi.org/10.1111/nph.20343',
+      titulo: { pt: 'Proper activity of the age-dependent miR156 is required for leaf heteroblasty and extrafloral nectary development in Passiflora spp.', en: 'Proper activity of the age-dependent miR156 is required for leaf heteroblasty and extrafloral nectary development in Passiflora spp.' },
+      resumo: { pt: 'Em duas espécies de maracujá, a atividade do miR156 afeta a heteroblastia foliar, o tamanho e a quantidade de nectários extraflorais, o perfil de açúcares do néctar e até a interação com formigas.',
+                en: 'In two passion fruit species, miR156 activity affects leaf heteroblasty, the size and number of extrafloral nectaries, nectar sugar profiles and even interactions with ants.' } },
+    { ref: 'Carvalho Jr. et al. 2025 · The Plant Journal', link: 'https://doi.org/10.1111/tpj.17174',
+      titulo: { pt: 'The miR319-based repression of SlTCP2/LANCEOLATE activity is required for regulating tomato fruit shape', en: 'The miR319-based repression of SlTCP2/LANCEOLATE activity is required for regulating tomato fruit shape' },
+      resumo: { pt: 'A perda da regulação pelo miR319 no mutante La altera a divisão celular no carpelo, gerando ovários e frutos alongados e menos sementes — uma ligação nova entre o gene de domesticação OVATE e as respostas à auxina.',
+                en: 'Losing miR319 regulation in the La mutant alters cell division in the carpel, giving elongated ovaries and fruits and fewer seeds — a new link between the domestication gene OVATE and auxin responses.' } }
   ],
 
-  /* NOTÍCIAS (mais recente primeiro)
-     data: 'AAAA-MM' (ou '' se não souber)
-     tema: um dos filtros — mesmo texto em todas as notícias do tema
-     link e fonte: deixe '' se não houver */
+  /* PROJETOS PRINCIPAIS */
+  projetos: [
+    { titulo: { pt: 'Luz, microRNAs e hormônios no desenvolvimento das plantas', en: 'Interactions between light, microRNAs and hormones in plant development' },
+      texto: { pt: 'Investiga o módulo miR156/SPL9 como ponto de integração entre giberelina, brassinosteroides e luz no alongamento do hipocótilo de Arabidopsis, usando fenotipagem sob diferentes qualidades de luz, transcriptomas e ChIP-qPCR para encontrar alvos diretos de SPL9.',
+               en: 'Studies the miR156/SPL9 module as a hub linking gibberellin, brassinosteroids and light during hypocotyl elongation in Arabidopsis, using phenotyping under different light qualities, transcriptomes and ChIP-qPCR to find direct SPL9 targets.' } },
+    { titulo: { pt: 'Fotoperíodo e florescimento no tomateiro', en: 'Photoperiod and flowering in tomato' },
+      texto: { pt: 'Avalia a ativação de SP5G por SlCONSTANS1 (SlCO1) sob dias longos, suas interações com PROCERA (DELLA) e PHYB1, e os alvos comuns entre as vias de fotoperíodo, giberelina e idade (miR156/SPLs), com mutantes CRISPR e plantas superexpressoras.',
+               en: 'Evaluates SP5G activation by SlCONSTANS1 (SlCO1) under long days, its interactions with PROCERA (DELLA) and PHYB1, and common targets of the photoperiod, gibberellin and age (miR156/SPL) pathways, using CRISPR mutants and overexpressing plants.' } },
+    { titulo: { pt: 'Remodeladores de cromatina e termomorfogênese no tomateiro', en: 'Chromatin remodelers in tomato development and thermomorphogenesis' },
+      texto: { pt: 'Estuda como remodeladores de cromatina do tipo SWI/SNF2 modulam o desenvolvimento reprodutivo em culturas sob choque térmico e ondas de calor, buscando estratégias de melhoramento num clima em mudança.',
+               en: 'Studies how SWI/SNF2-type chromatin remodelers modulate reproductive development in crops under heat shock and heat waves, aiming at breeding strategies for a changing climate.' } },
+    { titulo: { pt: 'MicroRNAs extracelulares e o microbioma da rizosfera', en: 'Extracellular microRNAs and the rhizosphere microbiome' },
+      texto: { pt: 'Pergunta se microRNAs extracelulares podem modular o desenvolvimento da planta e se pequenos RNAs extracelulares influenciam o microbioma da rizosfera ao longo do desenvolvimento.',
+               en: 'Asks whether extracellular microRNAs can modulate plant development and whether extracellular small RNAs shape the rhizosphere microbiome during development.' } }
+  ],
+
+  /* PUBLICAÇÕES (ano, título, revista, link) — lista completa no Google Scholar */
+  publicacoes: [
+    ['2024', 'Proper activity of the age-dependent miR156 is required for leaf heteroblasty and extrafloral nectary development in Passiflora spp.', 'New Phytologist', 'https://doi.org/10.1111/nph.20343'],
+    ['2025', 'The miR319-based repression of SlTCP2/LANCEOLATE activity is required for regulating tomato fruit shape', 'Plant J 121(1):e17174', 'https://doi.org/10.1111/tpj.17174'],
+    ['2021', 'Plant Small RNA World Growing Bigger: tRNA-Derived Fragments, Longstanding Players in Regulatory Processes', 'Front Mol Biosci 8:63891', 'https://pubmed.ncbi.nlm.nih.gov/34164429'],
+    ['2021', 'Guarding tomato fruit setting in adverse temperatures through the miRNA166-SlHB15A regulatory module', 'Mol Plant 14(7):1046-1048', 'https://pubmed.ncbi.nlm.nih.gov/34182155/'],
+    ['2021', 'Shaping the root system: the interplay between miRNA regulatory hubs and phytohormones', 'J Exp Bot', 'https://pubmed.ncbi.nlm.nih.gov/34259838/'],
+    ['2020', 'miR156-targeted SPL10 controls Arabidopsis root meristem activity and root-derived de novo shoot regeneration via cytokinin responses', 'J Exp Bot 71(3):934-950', 'https://pubmed.ncbi.nlm.nih.gov/31642910/'],
+    ['2019', 'Tomato floral induction and flower development are orchestrated by the interplay between gibberellin and two unrelated microRNA-controlled modules', 'New Phytol 221(3):1328-1344', 'https://pubmed.ncbi.nlm.nih.gov/30238569/'],
+    ['2019', 'Leaf heteroblasty in Passiflora edulis as revealed by metabolic profiling and expression analyses of the microRNAs miR156 and miR172', 'Ann Bot 123(7):1191-1203', 'https://pubmed.ncbi.nlm.nih.gov/30861065/'],
+    ['2018', 'Molecular Control by Non-coding RNAs During Fruit Development: From Gynoecium Patterning to Fruit Ripening', 'Front Plant Sci 9:1760', 'https://pubmed.ncbi.nlm.nih.gov/30555499/'],
+    ['2017', 'microRNA159-targeted SlGAMYB transcription factors are required for fruit set in tomato', 'Plant J 92(1):95-109', 'https://pubmed.ncbi.nlm.nih.gov/28715118/'],
+    ['2017', 'Genome-wide identification and characterization of tRNA-derived RNA fragments in land plants', 'Plant Mol Biol 93(1-2):35-48', 'https://pubmed.ncbi.nlm.nih.gov/27681945/'],
+    ['2016', 'Functional and evolutionary analyses of the miR156 and miR529 families in land plants', 'BMC Plant Biol 16:40', 'https://pubmed.ncbi.nlm.nih.gov/26841873/'],
+    ['2015', 'The ASYMMETRIC LEAVES Complex Employs Multiple Modes of Regulation to Affect Adaxial-Abaxial Patterning and Leaf Complexity', 'Plant Cell 27(12):3321-3335', 'https://pubmed.ncbi.nlm.nih.gov/26589551/'],
+    ['2014', 'microRNA156-targeted SPL/SBP box transcription factors regulate tomato ovary and fruit development', 'Plant J 78(4):604-618', 'https://pubmed.ncbi.nlm.nih.gov/24580734/'],
+    ['2013', 'Global analysis of the sugarcane microtranscriptome reveals a unique composition of small RNAs associated with axillary bud outgrowth', 'J Exp Bot 64(8):2307-2320', ''],
+    ['2011', 'Arabidopsis thaliana uncoupling proteins (AtUCPs): insights into gene expression during development and stress response and epigenetic regulation', 'J Bioenerg Biomembr 43(1):71-79', ''],
+    ['2010', 'Identification and expression analysis of microRNAs and targets in the biofuel crop sugarcane', 'BMC Plant Biol 10:260 · 4th Top Etanol Award (2013)', 'https://pubmed.ncbi.nlm.nih.gov/21092324/'],
+    ['2009', 'Pattern formation via small RNA mobility', 'Genes Dev 23(5):549-554 · James M. and Cathleen D. Stone Faculty Award, CSHL', 'https://pubmed.ncbi.nlm.nih.gov/19270155/'],
+    ['2009', 'Regulation of small RNA accumulation in the maize shoot apex', 'PLoS Genet 5(1):e1000320', 'https://pubmed.ncbi.nlm.nih.gov/19119413/'],
+    ['2007', 'Two small regulatory RNAs establish opposing fates of a developmental axis', 'Genes Dev 21(7):750-755', 'https://pubmed.ncbi.nlm.nih.gov/17403777'],
+    ['2007', 'An Interplay Between Small Regulatory RNAs Patterns Leaves', 'Plant Signal Behav 2(6):519-521', 'https://pubmed.ncbi.nlm.nih.gov/19704546']
+  ],
+
+  /* EQUIPE ATUAL — preencha quando quiser mostrar os membros.
+     Exemplo: { nome: 'Maria Souza', funcao: { pt: 'doutoranda', en: 'PhD student' }, lattes: 'http://lattes.cnpq.br/...' }
+     Com a lista vazia, a seção de membros não aparece. */
+  equipe: [],
+
+  /* NOTÍCIAS E OPINIÕES */
   noticias: [
-    { data: '2023-11', tema: { pt: 'Fruto', en: 'Fruit' },
-      titulo: { pt: 'Estudo revela mecanismos moleculares essenciais para o desenvolvimento do tomate',
-                en: 'Study reveals molecular mechanisms essential for tomato development' },
-      resumo: { pt: 'Giberelina e microRNAs precisam interagir corretamente para formar o ovário. Publicado na Development.',
-                en: 'Gibberellin and microRNAs must interact correctly for the ovary to form. Published in Development.' },
-      link: 'https://agencia.fapesp.br/estudo-revela-mecanismos-moleculares-essenciais-para-o-desenvolvimento-do-tomate/50165',
-      fonte: 'Agência FAPESP' },
-    { data: '', tema: { pt: 'Floração', en: 'Flowering' },
-      titulo: { pt: 'Estrigolactonas e microRNAs influenciam florescimento e frutos',
-                en: 'Strigolactones and microRNAs shape flowering and fruiting' },
-      resumo: { pt: 'Parceria com a Universidade de Turim publicada na PNAS.',
-                en: 'Partnership with the University of Turin, published in PNAS.' },
-      link: 'https://pointer.esalq.usp.br/print/106808', fonte: 'ESALQ' },
-    { data: '2019-06', tema: { pt: 'microRNAs', en: 'microRNAs' },
-      titulo: { pt: 'microRNA156 de plantas pode controlar o crescimento intestinal de camundongos',
-                en: 'Plant microRNA156 may control intestinal growth in mice' },
-      resumo: { pt: '', en: '' }, link: '', fonte: '' },
-    { data: '2018-10', tema: { pt: 'Floração', en: 'Flowering' },
-      titulo: { pt: 'Controle no florescimento do tomateiro', en: 'Controlling flowering in tomato' },
-      resumo: { pt: 'Giberelina e dois microRNAs regulam a floração. Publicado na New Phytologist.',
-                en: 'Gibberellin and two microRNAs regulate flowering. Published in New Phytologist.' },
-      link: 'https://siarma.esalq.usp.br/print/103902', fonte: 'ESALQ' },
-    { data: '2017-08', tema: { pt: 'Fruto', en: 'Fruit' },
-      titulo: { pt: 'Desvendado mecanismo molecular de desenvolvimento do tomate',
-                en: 'Molecular mechanism of tomato development uncovered' },
-      resumo: { pt: 'MicroRNAs regulam a transformação dos ovários e podem gerar frutos sem sementes. Publicado no The Plant Journal.',
-                en: 'MicroRNAs regulate ovary transformation and can yield seedless fruit. Published in The Plant Journal.' },
-      link: 'https://revistapesquisa.fapesp.br/2017/08/28/desvendado-mecanismo-molecular-de-desenvolvimento-do-tomate/',
-      fonte: 'Revista Pesquisa FAPESP' },
-    { data: '2017-08', tema: { pt: 'Fruto', en: 'Fruit' },
-      titulo: { pt: 'Tomate sem semente', en: 'Seedless tomato' },
-      resumo: { pt: 'Pesquisa do grupo na ESALQ chama a atenção de consumidores e da agroindústria.',
-                en: 'The group’s research at ESALQ draws the attention of consumers and agribusiness.' },
-      link: 'https://listas.esalq.usp.br/print/103151', fonte: 'ESALQ' },
-    { data: '2015-08', tema: { pt: 'Fruto', en: 'Fruit' },
-      titulo: { pt: 'Alteração genética gera tomates múltiplos', en: 'Genetic change produces multiple tomatoes' },
-      resumo: { pt: 'Plantas com produção aumentada de um microRNA geram frutos dos quais brotam outros frutos e estruturas florais.',
-                en: 'Plants with higher levels of one microRNA bear fruits that sprout further fruits and floral structures.' },
-      link: 'https://revistapesquisa.fapesp.br/alteracao-genetica-gera-tomates-multiplos/', fonte: 'Revista Pesquisa FAPESP' },
-    { data: '2015-08', tema: { pt: 'Cana', en: 'Sugarcane' },
-      titulo: { pt: 'Ramificação da cana-de-açúcar controlada por pequenos RNAs',
-                en: 'Sugarcane branching controlled by small RNAs' },
-      resumo: { pt: '', en: '' }, link: '', fonte: '' },
-    { data: '2015-08', tema: { pt: 'microRNAs', en: 'microRNAs' },
-      titulo: { pt: 'Transcritos primários de microRNAs codificam peptídeos regulatórios',
-                en: 'Primary transcripts of microRNAs encode regulatory peptides' },
-      resumo: { pt: 'Artigo de referência na área.', en: 'A landmark paper in the field.' },
-      link: 'https://pubmed.ncbi.nlm.nih.gov/25807486/', fonte: 'PubMed' }
+    { titulo: 'Estudo revela mecanismos moleculares essenciais para o desenvolvimento do tomate', fonte: 'Agência FAPESP', link: 'https://agencia.fapesp.br/estudo-revela-mecanismos-moleculares-essenciais-para-o-desenvolvimento-do-tomate/50165' },
+    { titulo: 'Ramifications of sugarcane', fonte: 'Revista Pesquisa FAPESP', link: 'https://revistapesquisa.fapesp.br/en/ramifications-of-sugarcane-2/' },
+    { titulo: 'Alteração genética gera tomates múltiplos', fonte: 'Revista Pesquisa FAPESP', link: 'https://revistapesquisa.fapesp.br/alteracao-genetica-gera-tomates-multiplos/' },
+    { titulo: 'Epigenética na agricultura é tema de livro', fonte: 'Rural Pecuária', link: 'http://ruralpecuaria.com.br/tecnologia-e-manejo/livros-e-informativos/epigenetica-na-agricultura-e-tema-de-livro.html' },
+    { titulo: 'The tragic tale of Nikolai Vavilov', fonte: 'Kew', link: 'https://www.kew.org/read-and-watch/the-tragic-tale-of-nikolai-vavilov' },
+    { titulo: 'Opinion: We have been in lockdown, but deforestation has not', fonte: 'PNAS', link: 'https://www.pnas.org/content/early/2020/09/15/2018489117' }
   ],
 
-  /* EQUIPE — funcao é opcional */
-  equipe: [
-    { nome: 'Fabio Nogueira',     funcao: { pt: 'coordenador', en: 'principal investigator' } },
-    { nome: 'Eder Marques Silva', funcao: { pt: 'pós-doc', en: 'postdoc' } },
-    { nome: 'Pollyanna' },
-    { nome: 'Gabriel' },
-    { nome: 'João' },
-    { nome: 'Airton' },
-    { nome: 'Carlos' },
-    { nome: 'Cristiane' },
-    { nome: 'Geraldo Silva' }
-  ],
-
-  /* HISTÓRIA */
-  historia: [
-    { ano: '2011', texto: { pt: 'Em janeiro, o laboratório inicia suas atividades na UNESP, campus de Botucatu (SP).',
-                            en: 'In January, the lab starts its work at UNESP, Botucatu campus (São Paulo state).' } },
-    { ano: '2014', texto: { pt: 'Em setembro, o grupo e o laboratório se mudam para a ESALQ/USP, em Piracicaba.',
-                            en: 'In September, the group and the lab move to ESALQ/USP in Piracicaba.' } },
-    { ano: '2015', texto: { pt: 'Primeiros resultados de grande repercussão: tomates múltiplos e ramificação da cana controlada por pequenos RNAs.',
-                            en: 'First widely reported results: multiple tomatoes and small-RNA control of sugarcane branching.' } },
-    { ano: '2017', texto: { pt: 'Tomates sem sementes e o papel do miR159 no desenvolvimento dos óvulos.',
-                            en: 'Seedless tomatoes and the role of miR159 in ovule development.' } },
-    { ano: '2018', texto: { pt: 'Giberelina e microRNAs no controle do florescimento do tomateiro.',
-                            en: 'Gibberellin and microRNAs in the control of tomato flowering.' } },
-    { ano: '2023', texto: { pt: 'Conexão inédita entre as vias de microRNAs e giberelina na formação do ovário e do fruto.',
-                            en: 'A first-ever link between microRNA and gibberellin pathways in ovary and fruit formation.' } }
+  /* PARCEIROS */
+  parceiros: [
+    'John Innes Centre (JIC) — Norwich, UK',
+    'Instituto de Bioquímica Vegetal y Fotosíntesis (IBVF) — Sevilla, España',
+    'Centro de Tecnologia Canavieira (CTC) — Piracicaba, SP, Brasil'
   ]
 };
