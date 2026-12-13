@@ -1,6 +1,8 @@
 # Site do GMDV — Genética Molecular do Desenvolvimento Vegetal (ESALQ/USP)
 
-Site estático (HTML + CSS + JavaScript), publicado gratuitamente pelo GitHub Pages, com HTTPS automático.
+Site estático (HTML + CSS + JavaScript) em português e inglês, publicado gratuitamente pelo GitHub Pages, com HTTPS automático.
+
+No ar em: https://rihub-code.github.io/gmdv/
 
 ## Arquivos
 
@@ -22,13 +24,16 @@ Site estático (HTML + CSS + JavaScript), publicado gratuitamente pelo GitHub Pa
 
 1. Abra o repositório no GitHub e clique em `conteudo.js`.
 2. Clique no lápis ✏️ (**Edit this file**).
-3. Edite o texto. Exemplo para adicionar uma notícia, no topo da lista `window.news`:
+3. Edite o texto. Cada texto tem versão em português (`pt`) e inglês (`en`). Exemplo para adicionar uma notícia, no topo da lista `noticias`:
    ```js
-   ['dez 2026','Fruto','Título da notícia','Resumo curto.','https://link-da-materia','Fonte'],
+   { data: '2026-12', tema: { pt: 'Fruto', en: 'Fruit' },
+     titulo: { pt: 'Título da notícia', en: 'News title' },
+     resumo: { pt: 'Resumo curto.', en: 'Short summary.' },
+     link: 'https://link-da-materia', fonte: 'Fonte' },
    ```
-   Exemplo para adicionar uma pessoa em `window.people`:
+   Exemplo para adicionar uma pessoa em `equipe`:
    ```js
-   ['Maria Souza','doutoranda'],
+   { nome: 'Maria Souza', funcao: { pt: 'doutoranda', en: 'PhD student' } },
    ```
 4. Clique em **Commit changes**. O site se atualiza sozinho em 1–2 minutos.
 
